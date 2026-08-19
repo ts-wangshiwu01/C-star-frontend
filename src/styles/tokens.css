@@ -1,0 +1,121 @@
+/*
+ * C-Star design tokens — "正式报道风 / Formal Editorial"
+ * ------------------------------------------------------------------
+ * Direction（一句话）：像一份有身份的公报/档案纸 —— 衬线标题 + 细线
+ * (hairline) 分隔 + 近零圆角，把每一朵红花当成登在「公报」上的公开永久
+ * 记录来排。稳重、有辨识度，契合「表彰/官宣/全员公开」的正式感。
+ *
+ * Signature（保留并重新语境化）：Bloom —— 现在读作一枚官方「印章」，
+ * 既报头钤印，又作为每条记录的角章。
+ *
+ * 这仍不是三大 AI 默认：
+ *   - 非奶油 #F4F1EA + 高衬线 + terracotta：纸是冷中性档案纸 #F4F5F1
+ *     （非暖奶油），accent 是印章红深朱红 #B0241E（非 terracotta 橙棕）。
+ *   - 非近黑 + 酸绿/vermillion：浅纸、深朱红（非亮 vermillion）。
+ *   - 非默认灰大报：纸是暖中性非灰、accent 是印章红非黑、记录是
+ *     印章+日期规的登记录而非密集多栏，左报头+右版面是公报排法。
+ */
+
+:root {
+  /* ---- 核心色板（6 named）---------------------------------------- */
+  --cstar-ink: #1c1f26; /* 深墨 —— 主文本， faint blue-black 印刷墨 */
+  --cstar-paper: #f4f5f1; /* 档案纸 —— 冷中性纸（非奶油、非灰） */
+  --cstar-surface: #fbfbf8; /* 版面/面板 —— 略亮于纸 */
+  --cstar-bloom: #b0241e; /* 印章红 —— the Red Flower，深朱红，正式钤印 */
+  --cstar-bloom-soft: #f1dbdc; /* 印章浅 tint —— chips / fill */
+  --cstar-muted: #595d66; /* 次要文本 —— 暖灰墨 */
+
+  /* 派生工具色 */
+  --cstar-line: #d4d6ce; /* hairline 规线 —— 暖纸灰 */
+  --cstar-bloom-ink: #7a1816; /* 印章 pressed / 深字 / 内层花瓣 */
+  --cstar-bloom-tint: #f6efed; /* 最淡的印章 wash */
+  --cstar-bloom-gold: #c68a2e; /* 花心古金 —— 木版画/印章的金蕊，让红花可读 */
+  --cstar-paper-tint: #edeee8; /* 版面内嵌淡底 */
+
+  /* ---- 每页 accent（克制：皆为印章红家族，仅深浅/色相微调）-------- */
+  /* 正式报道风下，多色会破坏公报感；改为「同族微变」：每页一个克制的
+     印章红变体，仅作 eyebrow/规线/角章的细微区分。 */
+  --cstar-accent-home: #b0241e; /* 首页 —— 印章正红 */
+  --cstar-accent-give: #9a3a1a; /* 送花 —— 赭红（偏暖，落笔感） */
+  --cstar-accent-feed: #6d2a5e; /* 动态 —— 紫红（公报副刊） */
+  --cstar-accent-history: #1f5f5a; /* 收发 —— 墨青 */
+  --cstar-accent-board: #2a4a7a; /* 榜单 —— 墨蓝 */
+  /* 当前页 accent，由 AppShell 在 .shell 上设置 */
+  --page-accent: var(--cstar-accent-home);
+
+  /* ---- Typography ------------------------------------------------ */
+  /* display：思源宋体（中文衬线）+ Spectral（拉丁衬线）—— 公报标题体 */
+  --cstar-font-display: 'Noto Serif SC', 'Spectral', 'Songti SC', 'STSong',
+    ui-serif, Georgia, serif;
+  /* body：思源黑体 —— 正文清晰 */
+  --cstar-font-body: 'Noto Sans SC', 'Spectral', ui-sans-serif, system-ui,
+    -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* utility / data：IBM Plex Mono —— 配额/排名/时间戳/编号（公报编号感） */
+  --cstar-font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo,
+    monospace;
+
+  /* type scale */
+  --cstar-fs-display: clamp(2rem, 1.4rem + 2.4vw, 2.8rem);
+  --cstar-fs-h1: clamp(1.45rem, 1.2rem + 1vw, 1.75rem);
+  --cstar-fs-h2: 1.15rem;
+  --cstar-fs-body: 1rem;
+  --cstar-fs-small: 0.875rem;
+  --cstar-fs-caption: 0.75rem;
+
+  /* ---- Layout ---------------------------------------------------- */
+  --cstar-sidebar-width: 248px;
+  --cstar-content-width: 46rem;
+  --cstar-wide-width: 66rem;
+  --cstar-radius: 3px; /* 近零圆角 —— 公报感，非 broadsheet 的 0，留一丝柔和 */
+  --cstar-radius-sm: 2px;
+  --cstar-radius-pill: 2px; /* 印章/标签也用直角，保持版面统一 */
+  --cstar-space-1: 0.25rem;
+  --cstar-space-2: 0.5rem;
+  --cstar-space-3: 0.75rem;
+  --cstar-space-4: 1rem;
+  --cstar-space-5: 1.5rem;
+  --cstar-space-6: 2rem;
+  --cstar-space-7: 2.75rem;
+  --cstar-space-8: 3.75rem;
+
+  /* ---- Elevation（两级，克制）----------------------------------- */
+  --cstar-shadow-sm: none; /* 公报版面默认无影 —— 平纸 */
+  --cstar-shadow: 0 1px 0 rgba(28, 31, 38, 0.04); /* 极淡的下沿 */
+  --cstar-shadow-lg: 0 10px 28px rgba(28, 31, 38, 0.1); /* 仅抽屉/浮层用 */
+
+  /* ---- Motion（克制）-------------------------------------------- */
+  --cstar-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --cstar-ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1); /* 仅签名花开用 */
+  --cstar-dur-fast: 120ms;
+  --cstar-dur: 220ms;
+  --cstar-dur-slow: 500ms;
+
+  /* ---- Element Plus theme override ------------------------------- */
+  --el-color-primary: var(--cstar-bloom);
+  --el-color-primary-light-3: #c4514b;
+  --el-color-primary-light-5: #d28a86;
+  --el-color-primary-light-7: #e2b8b5;
+  --el-color-primary-light-8: #ecd2d0;
+  --el-color-primary-light-9: var(--cstar-bloom-soft);
+  --el-color-primary-dark-2: var(--cstar-bloom-ink);
+
+  --el-text-color-primary: var(--cstar-ink);
+  --el-text-color-regular: var(--cstar-ink);
+  --el-text-color-secondary: var(--cstar-muted);
+  --el-text-color-placeholder: #9a9da4;
+
+  --el-border-color: var(--cstar-line);
+  --el-border-color-light: var(--cstar-line);
+  --el-border-color-lighter: #e6e7e0;
+  --el-border-radius-base: var(--cstar-radius-sm);
+  --el-border-radius-small: 2px;
+
+  --el-bg-color: var(--cstar-surface);
+  --el-bg-color-page: var(--cstar-paper);
+  --el-fill-color-blank: var(--cstar-surface);
+  --el-fill-color-light: var(--cstar-paper-tint);
+
+  --el-font-family: var(--cstar-font-body);
+  --el-box-shadow: var(--cstar-shadow);
+  --el-box-shadow-light: var(--cstar-shadow-sm);
+}

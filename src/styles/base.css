@@ -1,0 +1,159 @@
+/*
+ * C-Star base styles — resets, typography, shared 公报版面 primitives.
+ * Global on purpose（per SFC guidance：tokens/resets/typography 在这里，
+ * 组件专属样式在各自 scoped .vue 内）。
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cstar-paper);
+  color: var(--cstar-ink);
+  font-family: var(--cstar-font-body);
+  font-size: var(--cstar-fs-body);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--cstar-font-display);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+a {
+  color: var(--cstar-bloom);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--cstar-bloom) 35%, transparent);
+  transition: border-color var(--cstar-dur-fast) var(--cstar-ease);
+}
+a:hover {
+  border-bottom-color: var(--cstar-bloom);
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Visible keyboard focus everywhere — quality floor. */
+:focus-visible {
+  outline: 2px solid var(--cstar-bloom);
+  outline-offset: 2px;
+  border-radius: 1px;
+}
+
+/* ---- Shared layout primitives ------------------------------------ */
+.cstar-container {
+  width: 100%;
+  max-width: var(--cstar-content-width);
+  margin-inline: auto;
+  padding-inline: var(--cstar-space-5);
+}
+
+.cstar-container--wide {
+  max-width: var(--cstar-wide-width);
+}
+
+.cstar-page {
+  padding-block: var(--cstar-space-6) var(--cstar-space-8);
+}
+
+/*
+ * 「报道条目 / 版面面板」基元 —— 取代旧的漂浮卡片。
+ * 平纸、hairline 描边、近零圆角、默认无影。hover 仅淡底色 + 左侧 accent 规，
+ * 不抬升（正式报道风克制动效）。
+ */
+.cstar-card {
+  background: var(--cstar-surface);
+  border: 1px solid var(--cstar-line);
+  border-radius: var(--cstar-radius);
+  box-shadow: var(--cstar-shadow-sm);
+  transition: background var(--cstar-dur-fast) var(--cstar-ease),
+    border-color var(--cstar-dur-fast) var(--cstar-ease);
+}
+.cstar-card--hover {
+  position: relative;
+}
+.cstar-card--hover::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  bottom: -1px;
+  width: 2px;
+  background: var(--page-accent);
+  opacity: 0;
+  transition: opacity var(--cstar-dur-fast) var(--cstar-ease);
+}
+.cstar-card--hover:hover {
+  background: var(--cstar-paper-tint);
+}
+.cstar-card--hover:hover::before {
+  opacity: 1;
+}
+
+/* eyebrow 小标 —— 公报栏目眉，mono + 字距，跟页 accent */
+.cstar-eyebrow {
+  font-family: var(--cstar-font-mono);
+  font-size: var(--cstar-fs-caption);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--page-accent);
+  font-weight: 600;
+}
+
+.cstar-mono {
+  font-family: var(--cstar-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 公报双规线（报头/头条用）—— 一粗一细 */
+.cstar-rule-double {
+  border-top: 3px solid var(--cstar-ink);
+  border-bottom: 1px solid var(--cstar-ink);
+  height: 4px;
+}
+
+/* ---- 条目入场（克制：仅淡入，微 4px 上移）----------------------- */
+@keyframes cstar-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.cstar-rise {
+  animation: cstar-rise var(--cstar-dur) var(--cstar-ease) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+/* ---- Motion: respect reduced motion ------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
